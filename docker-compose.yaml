@@ -1,0 +1,27 @@
+version: '2.4'
+
+services:
+  enterprise_ai_ips:
+    build: .
+    container_name: enterprise_ai_ips
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    network_mode: "host"
+    volumes:
+      - ./configs/suricata.yaml:/etc/suricata/suricata.yaml
+      - ./logs:/var/log/suricata
+      - .:/opt/ai_ips
+    restart: always
+
+  vanguard_ui:
+    image: python:3.9-slim
+    container_name: vanguard_ui
+    volumes:
+      - .:/opt/ai_ips
+    working_dir: /opt/ai_ips
+    ports:
+      - "8501:8501"
+    command: sh -c "pip install streamlit pandas && streamlit run src/dashboard.py --server.address 0.0.0.0"
+    depends_on:
+      - enterprise_ai_ips

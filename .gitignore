@@ -1,0 +1,33 @@
+# --- IDE & System Ghosts ---
+.cache/
+.cursor-server/
+.cursor/
+.vscode/
+.history/
+.motd_shown
+.profile
+.bash*
+.sudo_as_admin_successful
+.devcontainer/
+node_modules/
+*.map
+
+# --- Python & Environment ---
+__pycache__/
+*.py[cod]
+*.class
+.env
+venv/
+env/
+
+# --- IPS Project Data ---
+logs/
+*.log
+*.json
+!configs/suricata.yaml
+suricata-force.yaml
+
+# --- Large Binary Files (Optional) ---
+# If these are >50MB, GitHub might reject the push
+# research/data/*.pcap
+# research/*.pkl
