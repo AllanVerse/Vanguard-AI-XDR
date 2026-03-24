@@ -1,36 +1,64 @@
-# X-IPS: Explainable Intrusion Prevention System with Stateful Threat Intelligence
+# 🛡️ Vanguard AI-XDR: Explainable Intrusion Prevention System
 
-Traditional Intrusion Prevention Systems (IPS) operate as "black boxes" and rely on outdated static signatures. **X-IPS** is a next-generation, AI-driven framework that leverages Machine Learning (Random Forest) for zero-day threat detection and **SHAP (Shapley Additive Explanations)** to provide real-time transparency for every mitigation action.
+**Vanguard AI-XDR** is a next-generation, dockerized Intrusion Prevention System (IPS) that combines signature-based detection (Suricata) with a tiered AI Threat Matrix. Unlike "black-box" security tools, Vanguard provides **Explainable AI (XAI)**, logging the specific network features (Entropy, Packet Length, Frequency) that triggered a defensive action.
 
-This project goes beyond standard detection by implementing a **Defense-in-Depth** architecture, featuring stateful threat tracking, confidence-based mitigation, and an active deception honeypot.
+---
 
-## 🚀 Key Innovative Features
+### 🛡️ Key Features
 
-* **Explainable AI (XAI):** Uses SHAP to extract the exact network feature (e.g., Packet Length, Destination Port) that triggered the AI, solving the "False Positive" trust issue.
-* **Stateful Threat Memory:** Maintains a historical JSON database of attacker behavior. It recognizes persistent threats (like "Low-and-Slow" Brute Force attacks) over time and escalates the response dynamically.
-* **Active Deception (Honeypot):** Instead of immediately dropping low-confidence threats, the system uses `iptables` NAT routing to transparently redirect suspicious actors to a Flask-based decoy environment (Port 8080) to safely monitor their behavior.
-* **Human-in-the-Loop (HITL):** Packets falling into the AI's "uncertainty zone" (40%-70% confidence) are flagged for human review rather than executing a hard block.
+* **Hybrid Threat Detection:** Combines Suricata's deep packet inspection with a Scikit-Learn Random Forest model.
+* **Explainable AI (XAI):** Every block includes a technical reason (e.g., "High Entropy + Suspicious Payload") to reduce false positives.
+* **Active Mitigation:** Automatically updates `iptables` to drop malicious traffic in real-time.
+* **Dual-Mode Alerting:** * **Online:** Real-time rich-embed alerts via Discord Webhooks.
+    * **Offline:** Persistent "Vault" logging for air-gapped forensic analysis.
+* **Live Dashboard:** Streamlit-powered UI for visualizing threat levels and network health.
+* **Containerized Architecture:** Fully portable deployment using `docker-compose`.
 
-## 🧠 System Architecture
+---
 
-The framework is built on a modular Micro-Kernel architecture to ensure low-latency packet processing:
+### 🏗️ Project Architecture
 
-1.  **Data Acquisition Layer (`live_ips.py`):** Utilizes `Scapy` for high-speed, raw socket packet interception directly from the network interface.
-2.  **Intelligence Layer (`threat_intel.py`):** The Random Forest classifier generates a threat probability score. The History Engine correlates this with previous attack patterns.
-3.  **Mitigation Layer (`mitigator.py` & `honeypot.py`):** Executes OS-level firewall commands (`iptables`) to either Drop, Redirect (Deception), or Log the traffic based on the Intelligence Layer's directive.
+```text
+├── configs/           # Suricata system & logging configurations
+├── research/          # AI Model training, PCAPs, and attack simulations
+├── src/               # Core Logic
+│   ├── enterprise_ips.py   # The "Brain" (AI Engine & Mitigation)
+│   ├── dashboard.py        # Streamlit UI
+│   └── osint_module.py     # IP Geolocation & Threat Intelligence
+├── logs/              # Persistent vault for alerts and raw traffic data
+└── Dockerfile         # Ubuntu-based security environment
+cat << 'EOF' > README.md
+# 🛡️ Vanguard AI-XDR: Explainable Intrusion Prevention System
 
-## 🛠️ Technology Stack
+**Vanguard AI-XDR** is a next-generation, dockerized Intrusion Prevention System (IPS) that combines signature-based detection (Suricata) with a tiered AI Threat Matrix. Unlike "black-box" security tools, Vanguard provides **Explainable AI (XAI)**, logging the specific network features (Entropy, Packet Length, Frequency) that triggered a defensive action.
 
-* **Core Language:** Python 3.12
-* **Networking/Packet Analysis:** Scapy
-* **Machine Learning:** Scikit-Learn (Random Forest)
-* **XAI Engine:** SHAP (Shapley Additive Explanations)
-* **System/Firewall:** Linux/WSL2, IPTables
-* **Deception Service:** Flask
+---
 
-## ⚙️ How to Run the Framework
+### 🛡️ Key Features
 
-**1. Initialize the Threat Memory**
-Populate the historical database with known attack patterns:
-```bash
-python3 seed_data.py
+* **Hybrid Threat Detection:** Combines Suricata's deep packet inspection with a Scikit-Learn Random Forest model.
+* **Explainable AI (XAI):** Every block includes a technical reason (e.g., "High Entropy + Suspicious Payload") to reduce false positives.
+* **Active Mitigation:** Automatically updates `iptables` to drop malicious traffic in real-time.
+* **Dual-Mode Alerting:**
+    * **Online:** Real-time rich-embed alerts via Discord Webhooks.
+    * **Offline:** Persistent "Vault" logging for air-gapped forensic analysis.
+* **Live Dashboard:** Streamlit-powered UI for visualizing threat levels and network health.
+* **Containerized Architecture:** Fully portable deployment using `docker-compose`.
+
+---
+
+### 🏗️ Project Architecture
+
+```text
+├── configs/           # Suricata system & logging configurations
+├── research/          # AI Model training, PCAPs, and attack simulations
+├── src/               # Core Logic
+│   ├── enterprise_ips.py   # The "Brain" (AI Engine & Mitigation)
+│   ├── dashboard.py        # Streamlit UI
+│   └── osint_module.py     # IP Geolocation & Threat Intelligence
+├── logs/              # Persistent vault for alerts and raw traffic data
+└── Dockerfile         # Ubuntu-based security environment
+🛠️ Technology StackNetwork: Suricata (IDS/IPS Engine), Iptables (Firewall Control)AI/ML: Scikit-Learn, Pandas, NumPyDevOps: Docker, Docker-Compose, BashFrontend: StreamlitMonitoring: Discord API🚀 Quick Start1. Clone the Repository```bashgit clone https://github.com/AllanVerse/Vanguard-AI-XDR.gitcd Vanguard-AI-XDR```2. Launch the Stack```bashsudo docker-compose up -d --build```3. View the DashboardAccess the live threat feed at `http://localhost:8501`.🧠 The Vanguard Threat MatrixThe AI evaluates traffic across three critical tiers:TierFocusRed FlagsReconnaissanceScanners & ProbingUnusual User-Agents, Nmap signaturesExploitationActive AttacksDirectory Traversal (`../`), SQLi patternsExfiltrationData TheftHigh Entropy payloads, MTU anomaliesExample XAI Log Entry:`[CRITICAL] Blocking 192.168.1.50 - Data Exfiltration | Score: 0.94 | Reasoning: High Data Entropy (Potential Encryption) + Excessive Payload Length`EOF
+git add README.md
+git commit -m "docs: finalized professional README with full architecture 🛡️📖"
+git push
