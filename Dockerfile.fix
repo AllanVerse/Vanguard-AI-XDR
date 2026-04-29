@@ -1,0 +1,14 @@
+# Using your specific Image ID
+FROM e20f981b6ca1b0c7832d2bcd2ca281a0f727950cfecfed7ed0fb77857a276d3c
+
+# Ensure the directory structure is exactly what the engine expects
+RUN mkdir -p /app/src /var/log/suricata && touch /var/log/suricata/eve.json
+
+# Copy your professional Discord script into the container
+COPY enterprise_ips.py /app/src/enterprise_ips.py
+
+# Set the working directory to /app
+WORKDIR /app
+
+# Run Python in unbuffered mode so logs appear instantly
+CMD ["python3", "-u", "src/enterprise_ips.py"]

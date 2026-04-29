@@ -27,3 +27,7 @@ logging:
         filename: /var/log/suricata/suricata.log
     - console:
         enabled: yes
+default-rule-path: /var/lib/suricata/rules
+default-rule-path: /var/lib/suricata/rules
+rule-files:
+  - suricata.rules
